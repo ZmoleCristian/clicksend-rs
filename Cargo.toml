@@ -1,0 +1,29 @@
+[package]
+name = "clicksend-rs"
+version = "0.1.0"
+edition = "2021"
+authors = ["Zmole Cristian"]
+description = "Unofficial ClickSend SDK for Rust (async + optional blocking)."
+license = "0BSD"
+documentation = "https://docs.rs/clicksend-rs"
+repository = "https://github.com/ZmoleCristian/clicksend-rs"
+homepage = "https://tragdate.ninja"
+keywords = ["sms", "clicksend", "communication", "telephony", "sdk"]
+categories = ["network-programming", "api-bindings"]
+readme = "README.md"
+
+[features]
+default = []
+blocking = ["reqwest/blocking"]
+
+[dependencies]
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tracing = "0.1"
+tokio = { version = "1", default-features = false, features = ["time"] }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+dotenvy = "0.15"

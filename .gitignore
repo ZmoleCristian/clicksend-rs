@@ -1,0 +1,15 @@
+/target
+**/*.rs.bk
+
+# secrets / local
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+secrets/
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
