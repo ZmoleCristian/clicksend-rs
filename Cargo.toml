@@ -1,6 +1,6 @@
 [package]
 name = "clicksend-rs"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 authors = ["Zmole Cristian"]
 description = "Unofficial ClickSend SDK for Rust (async + optional blocking)."

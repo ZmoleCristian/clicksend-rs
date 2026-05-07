@@ -283,11 +283,11 @@ async fn sleep(d: Duration) {
 
 // ───────── erased serializer (so execute() isn't generic over body type) ─────────
 
-pub(crate) trait ErasedSerialize {
+pub(crate) trait ErasedSerialize: Send + Sync {
     fn as_value(&self) -> Result<serde_json::Value, ClickSendError>;
 }
 
-impl<T: Serialize> ErasedSerialize for T {
+impl<T: Serialize + Send + Sync> ErasedSerialize for T {
     fn as_value(&self) -> Result<serde_json::Value, ClickSendError> {
         serde_json::to_value(self).map_err(|e| ClickSendError::Decode {
             message: e.to_string(),
